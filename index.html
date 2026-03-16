@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Account Creation</title>
+
+<link rel="stylesheet" href="https://pyscript.net/latest/pyscript.css">
+<script defer src="https://pyscript.net/latest/pyscript.js"></script>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background-color:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    width:300px;
+}
+
+h2{
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:8px;
+    margin:8px 0;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#4CAF50;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#45a049;
+}
+
+#result1{
+    margin-top:10px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Create Account</h2>
+
+<label>Username</label>
+<input type="text" id="username_input" placeholder="Enter username">
+
+<label>Password</label>
+<input type="password" id="password_input" placeholder="Enter password">
+
+<button py-click="sign_up">Sign Up</button>
+
+<p id="result1"></p>
+</div>
+
+<script type="py">
+from pyscript import document
+
+def sign_up(event):
+    username = document.getElementById("username_input").value
+    password = document.getElementById("password_input").value
+    result = document.getElementById("result1")
+
+    if len(username) < 7:
+        result.innerHTML = "Username must be at least 7 characters."
+        return
+
+    if len(password) < 10:
+        missing = 10 - len(password)
+        result.innerHTML = f"Your password is too short. Add at least {missing} more character/s to proceed.<br>Try again"
+        return
+
+    has_letter = False
+    has_number = False
+
+    for c in password:
+        if c.isalpha():
+            has_letter = True
+        if c.isdigit():
+            has_number = True
+
+    if not has_letter:
+        result.innerHTML = "Password must contain at least one letter.<br>Try again"
+        return
+
+    if not has_number:
+        result.innerHTML = "Password must contain at least one number.<br>Try again"
+        return
+
+    result.innerHTML = "<b>Account created successfully!</b>"
+</script>
+
+</body>
+</html>
